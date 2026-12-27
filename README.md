@@ -73,7 +73,7 @@ network traffic (`ping -f`), and each trigger's delay after the preceding oscill
   cycles), but competing interrupts delayed some triggers by up to 660 ns more, two thirds of an
   oscillator period. Its sd (16 ns) hides this; the worst case shows it.
 
-**Conclusion:** for laser timing the relevant figure is the worst case, not the average. Hardware timer
+For laser timing the relevant figure is the worst case, not the average. Hardware timer
 chains (or FPGAs) give a worst case equal to the typical case; interrupt-driven software does not.
 
 ![All outputs](docs/hw_vs_sw.png)
@@ -98,8 +98,3 @@ sigrok-cli -d fx2lafw --config samplerate=24m --samples 8m -O binary -o cap.bin
 python3 jitter.py cap.bin
 ```
 
-## Possible extensions
-
-- On-chip input capture (216 MHz timer) to measure delay and jitter to ~5 ns per edge
-- Coarse delay in whole oscillator periods plus fine delay, for delays longer than one period
-- Locking the oscillator to an external reference clock (as for synchronisation to accelerators)
