@@ -1,0 +1,18 @@
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/* "Oscillator": TIM3 CH1 on PA6 (Arduino D12) */
+&timers3 {
+	status = "okay";
+	st,prescaler = <0>;            /* timer runs at full 108 MHz */
+	pwm3: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim3_ch1_pa6>;
+		pinctrl-names = "default";
+	};
+};
+
+/ {
+	zephyr,user {
+		pwms = <&pwm3 1 PWM_NSEC(1000) PWM_POLARITY_NORMAL>;
+	};
+};
